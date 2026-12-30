@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { AnswerButtons, SuspendedBadge, answerLabel } from '@/components/game/AnswerButtons';
 import { NoGoalie, Spots } from '@/components/game/HeadcountPanel';
 import { ShortBanner, JerseyDot } from '@/components/schedule/GameCard';
-import { fmtDateShort, fmtTime, jerseyText } from '@/lib/format';
+import { fmtDateShort, gameTimeText, jerseyText } from '@/lib/format';
 import { shortageIsUrgent } from '@/lib/calendar';
 
 /**
@@ -22,7 +22,7 @@ export function NextGameCard({ game, headcount, settings, rsvp, onRoster, suspen
           <span className="text-[11px] font-black uppercase tracking-[0.18em] text-lime-400">Next game</span>
           <div className="mt-1 truncate font-display text-2xl font-extrabold uppercase tracking-tight">vs {game.opponent}</div>
           <div className="mt-1 text-xs font-semibold text-white/70">
-            {fmtDateShort(game.date)} · {fmtTime(game.time)} · Field {game.field_number || 'TBD'}
+            {fmtDateShort(game.date)} · {gameTimeText(game)} · Field {game.field_number || 'TBD'}
           </div>
           <div className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70">
             <JerseyDot jersey={game.jersey} className="h-2.5 w-2.5 ring-1 ring-white/30" />

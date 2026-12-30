@@ -17,7 +17,7 @@ import { useRsvp } from '@/hooks/useRsvp';
 import { useSeasonData } from '@/hooks/useSeasonData';
 import { saveFailedToast } from '@/lib/errors';
 import { hasKickedOff, kickoff } from '@/lib/calendar';
-import { fmtDateLong, fmtTime, jerseyText, mapsUrl, seasonLabel, today } from '@/lib/format';
+import { fmtDateLong, gameTimeText, jerseyText, mapsUrl, seasonLabel, today } from '@/lib/format';
 import { membersForSession } from '@/lib/roster';
 import { headcount as computeHeadcount, isRosterStatus, playerKey, resultOf, suspendedIds } from '@/lib/team-logic';
 import { cn } from '@/lib/utils';
@@ -251,7 +251,9 @@ export function GameDetailPage() {
           <ul className="mt-4 space-y-2.5">
             <li className={cn(detail, 'text-[15px] font-bold text-white')}>
               <Clock className={icon} aria-hidden="true" />
-              {fmtDateLong(game.date)} · {fmtTime(game.time)}
+              {/* A played game whose time was never set just shows its date. */}
+              {fmtDateLong(game.date)}
+              {(game.time || !game.has_result) && ` · ${gameTimeText(game)}`}
             </li>
             <li className={detail}>
               <MapPin className={icon} aria-hidden="true" />

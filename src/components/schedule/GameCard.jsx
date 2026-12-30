@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { fmtDateShort, fmtTime, jerseyText } from '@/lib/format';
+import { fmtDateShort, gameTimeText, jerseyText } from '@/lib/format';
 import { resultOf, shortageText } from '@/lib/team-logic';
 import { shortageIsUrgent } from '@/lib/calendar';
 import { cn } from '@/lib/utils';
@@ -62,7 +62,7 @@ export function LaterGameCard({ game, headcount, settings, children }) {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-500">
-              {fmtDateShort(game.date)} · {fmtTime(game.time)}
+              {fmtDateShort(game.date)} · {gameTimeText(game)}
             </div>
             <div className="mt-1 break-words font-display text-lg font-extrabold uppercase tracking-tight">vs {game.opponent}</div>
           </div>

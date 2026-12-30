@@ -18,8 +18,11 @@ export function chatNamer(profiles) {
   return (player) => (!player.guest && labels.has(player.user_id) ? `@${labels.get(player.user_id)}` : player.display_name);
 }
 
-/** "Sat, Nov 8, 7:30 PM vs Ball Busters" (no time if it isn't set). */
-const when = (game) => `${[fmtDateShort(game.date), fmtTime(game.time)].filter(Boolean).join(', ')} vs ${game.opponent}`;
+/** "Sat, Nov 8, 7:30 PM vs Ball Busters", or "Sat, Nov 8 (time TBD) vs Ball Busters" until captains set one. */
+const when = (game) => {
+  const time = fmtTime(game.time);
+  return `${fmtDateShort(game.date)}${time ? `, ${time}` : ' (time TBD)'} vs ${game.opponent}`;
+};
 
 /** The shortage the way a teammate says it: "We need 2 more, including a girl." Null when we aren't short. */
 function weNeed(headcount) {

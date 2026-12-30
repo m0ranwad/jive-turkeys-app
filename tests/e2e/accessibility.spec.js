@@ -310,6 +310,9 @@ test('adding and importing games', async ({ page }) => {
   await page.getByRole('button', { name: 'Add game' }).click();
   await expect(page.getByRole('dialog', { name: 'Add game' })).toBeVisible();
   await expectAccessible(page, 'Add game');
+  await page.getByRole('button', { name: 'Time TBD' }).click();
+  await expect(page.getByText('Automatic game reminders wait until you set a time.', { exact: false })).toBeVisible();
+  await expectAccessible(page, 'Add game with the time TBD');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Import' }).click();
   await expect(page.getByRole('dialog', { name: 'Import schedule' })).toBeVisible();
