@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input, Label, Textarea } from '@/components/ui/input';
@@ -10,15 +11,21 @@ import { JerseyDot } from './GameCard';
 import { SeasonPicker } from './SeasonPicker';
 import { SessionPicker } from './SessionPicker';
 
+// Where Time starts on a new game, and when TBD is turned off on a game that never had one.
+const USUAL_TIME = '19:00';
+
 export function GameFormDialog({ open, onOpenChange, game, settings, defaultSession, onSave }) {
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
+  // The time to put back if TBD is tapped by mistake.
+  const [lastTime, setLastTime] = useState(USUAL_TIME);
   const { toast } = useToast();
   // The season the picker centers on: the game's own, or the one new games most likely belong to.
   const season = game ? game.season_year : defaultSession?.year || seasonOf(today());
 
   useEffect(() => {
     if (!open) return;
+    setLastTime(game?.time || USUAL_TIME);
     setForm(
       game
         ? { ...game }
@@ -26,7 +33,7 @@ export function GameFormDialog({ open, onOpenChange, game, settings, defaultSess
             season_year: season,
             session: defaultSession?.session || 1,
             date: '',
-            time: '19:00',
+            time: USUAL_TIME,
             field_number: '',
             opponent: '',
             location: venueText(settings),
@@ -38,6 +45,12 @@ export function GameFormDialog({ open, onOpenChange, game, settings, defaultSess
 
   if (!open || !form) return null;
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
+  // No time is TBD: the box is empty and the button is on, and setting a time turns it off.
+  const timeTbd = !form.time;
+  const toggleTbd = () => {
+    if (!timeTbd) setLastTime(form.time);
+    set({ time: timeTbd ? lastTime : '' });
+  };
   const valid = form.date && form.opponent?.trim();
 
   const save = async () => {
@@ -94,6 +107,25 @@ export function GameFormDialog({ open, onOpenChange, game, settings, defaultSess
             <div className="space-y-2">
               <Label htmlFor="game-time">Time</Label>
               <Input id="game-time" type="time" value={form.time || ''} onChange={(e) => set({ time: e.target.value })} />
+            </div>
+            <div className="col-span-2 space-y-2">
+              <button
+                type="button"
+                aria-pressed={timeTbd}
+                aria-describedby={timeTbd ? 'game-time-tbd' : undefined}
+                onClick={toggleTbd}
+                className={cn(
+                  'flex min-h-11 w-full items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left text-xs font-bold transition',
+                  timeTbd ? 'border-black bg-lime-50' : 'border-zinc-200 text-zinc-500 hover:border-zinc-300',
+                )}
+              >
+                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" /> Time TBD
+              </button>
+              {timeTbd && (
+                <p id="game-time-tbd" className="text-xs text-zinc-500">
+                  Players can still answer. Automatic game reminders wait until you set a time.
+                </p>
+              )}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">

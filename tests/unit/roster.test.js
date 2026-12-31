@@ -344,6 +344,7 @@ describe("how a session's answers are coming in", () => {
 });
 
 describe('"Playing session N?" asked ahead', () => {
+  afterEach(() => vi.useRealTimers());
   const games = [
     { id: 'g1', date: '2026-12-10', season_year: 2026, session: 1 },
     { id: 'g2', date: '2026-12-14', season_year: 2026, session: 1 },
@@ -360,6 +361,9 @@ describe('"Playing session N?" asked ahead', () => {
   });
 
   it('asks one session at a time: the first you haven\'t answered, else the latest', () => {
+    // Session 1's games are played, and the one on December 20 (below) is still to come.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-15T12:00:00'));
     const profile = { user_id: 'ana', status: 'active' };
     const asks = [{ season_year: 2026, session: 2, starts_on: '2027-01-03' }];
     const roster = (rows) => ({ current: S1, rows, asks });
@@ -383,7 +387,6 @@ describe('"Playing session N?" asked ahead', () => {
   });
 
   describe('on the day of the first game', () => {
-    afterEach(() => vi.useRealTimers());
     // Session 1's first game is today, Saturday, November 7; nothing else is on the schedule yet.
     const profile = { user_id: 'ana', status: 'active' };
     const roster = { current: S1, rows: [entry(S1, { user_id: 'ana' }, 'active', false)], asks: [] };
@@ -565,7 +568,7 @@ describe('"Playing session N?" asked ahead', () => {
       const sam = await profileOf(api, 'Sam Okafor');
       const priya = await profileOf(api, 'Priya Shah');
       await api.roster.ask({ year, session: 3, startsOn: null });
-      const savedKey = 'jt_demo_db_v38';
+      const savedKey = 'jt_demo_db_v39';
       const saved = JSON.parse(localStorage.getItem(savedKey));
       // Act out the old version: today's profile changed, but the stopped list didn't.
       saved.player_profiles.find((p) => p.user_id === sam.user_id).status = 'on_break';

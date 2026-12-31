@@ -14,7 +14,7 @@ import {
 import { newId } from '@/lib/utils';
 import { TABLES, parseSort } from './tables';
 
-const DB_KEY = 'jt_demo_db_v38';
+const DB_KEY = 'jt_demo_db_v39';
 // Uploaded photo bytes stay in memory (not localStorage): a few data URLs
 // would blow the ~5 MB quota and make every later save fail silently.
 // Sample /demo-photos/ URLs are tiny, so those paths are indexed here across reloads.
@@ -119,7 +119,8 @@ function seed() {
       season_year: year,
       session: played ? 1 : 2,
       date,
-      time: ['19:00', '20:10', '21:20', '18:45'][(i + 4) % 4],
+      // The last one's time isn't set yet: "Time TBD".
+      time: i === 3 ? '' : ['19:00', '20:10', '21:20', '18:45'][(i + 4) % 4],
       field_number: String(((i + 4) % 3) + 1),
       opponent: opponents[(i + 4) % opponents.length],
       location: 'North Coast Premier Soccer Complex, 8809 Lake Rd, Seville, OH',

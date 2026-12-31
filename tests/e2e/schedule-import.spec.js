@@ -40,8 +40,12 @@ test('a captain can correct rows, and an unreadable file leaves manual entry ava
   await expect(dialog.getByRole('button', { name: 'Confirm 0 games' })).toBeDisabled();
   await dialog.getByRole('button', { name: 'Add a row' }).click();
   await dialog.getByLabel('Game date').fill('2026-11-07');
-  await dialog.getByLabel('Kickoff time').fill('19:30');
   await dialog.getByLabel('Opponent').fill('Corrected opponent');
+  // A row with no time is fine: it goes in as TBD.
+  await expect(dialog.getByText('Ready · Time TBD')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Confirm 1 game' })).toBeEnabled();
+  await dialog.getByLabel('Kickoff time').fill('19:30');
+  await expect(dialog.getByText('Ready', { exact: true })).toBeVisible();
   await dialog.getByLabel('Field number').fill('2');
   await expect(dialog.getByRole('button', { name: 'Confirm 1 game' })).toBeEnabled();
   await dialog.getByRole('button', { name: 'Choose another file' }).click();

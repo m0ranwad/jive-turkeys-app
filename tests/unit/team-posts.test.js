@@ -55,10 +55,10 @@ describe('the game reminder', () => {
     expect(text).not.toContain('We need');
   });
 
-  it("leaves out the field (there are only two) and a missing time", () => {
+  it("leaves out the field (there are only two), and says when the time is TBD", () => {
     const headcount = { groups: { none: [] }, needTotal: 0, needWomen: 0 };
     expect(gameReminder({ game, headcount, settings, link })).not.toContain('Field');
-    expect(gameReminder({ game: { ...game, time: '' }, headcount, settings, link })).toMatch(/^Thu, Oct 29 vs Goal Diggers\n/);
+    expect(gameReminder({ game: { ...game, time: '' }, headcount, settings, link })).toMatch(/^Thu, Oct 29 \(time TBD\) vs Goal Diggers\n/);
   });
 });
 

@@ -61,10 +61,11 @@ export function SchedulePage() {
 
   if (data.loading) return <PageSpinner />;
 
-  // The soonest game without a result, and the session it's in (or the latest one).
+  // The soonest game without a result, and the session it's in (or the latest one). A game whose time is TBD comes
+  // after the others on its day.
   const nextGame = (data.games || [])
     .filter((g) => !g.has_result && g.date >= todayIso)
-    .sort((a, b) => (a.date === b.date ? (a.time || '').localeCompare(b.time || '') : a.date < b.date ? -1 : 1))[0];
+    .sort((a, b) => (a.date === b.date ? (a.time || '24:00').localeCompare(b.time || '24:00') : a.date < b.date ? -1 : 1))[0];
   const currentKey = nextGame ? `${nextGame.season_year}-${nextGame.session}` : sessions[0] && `${sessions[0].year}-${sessions[0].session}`;
   // The current session stays open, and the one before it when it's the same season (last week's results, Player of
   // the Match). Older sessions and earlier seasons fold away, so a new season doesn't start under last season's games.

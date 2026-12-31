@@ -20,6 +20,9 @@ export const fmtTime = (time) => {
   return parsed.isValid() ? parsed.format('h:mm A') : time;
 };
 
+/** A game's time on screen: "7:00 PM", or "Time TBD" until captains set one. */
+export const gameTimeText = (game) => fmtTime(game.time) || 'Time TBD';
+
 export const today = () => dayjs().format('YYYY-MM-DD');
 
 /** A season is filed under the year it starts in, and runs into the next: 2026 is "2026–27". */

@@ -199,6 +199,7 @@ export function ImportScheduleDialog({ open, onOpenChange, settings, existingGam
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-black uppercase tracking-[0.14em] text-zinc-500">
                         {dupe ? 'Possible duplicate' : incomplete ? 'Needs fixing' : 'Ready'}
+                        {!incomplete && !row.time && ' · Time TBD'}
                       </span>
                       <button
                         onClick={() => removeRow(row.key)}
